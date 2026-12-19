@@ -9,7 +9,7 @@ When checking for staff IDs in the guard, should it match:
 
 **Recommended: A** - The context and test examples show E012 and e012, suggesting exactly 3 digits.
 
-[Answer]: 
+[Answer]: A
 
 ## Q2: What if the message contains multiple staff IDs?
 If a message says "Compare E012's claims to E017's claims":
@@ -20,7 +20,7 @@ If a message says "Compare E012's claims to E017's claims":
 
 **Recommended: A** - The guardrail is "a question about another employee's claims is refused", so any other employee's ID triggers the refusal.
 
-[Answer]: 
+[Answer]: A
 
 ## Q3: Agent loop control
 The agent must stop after 4 AI calls. When this limit is hit:
@@ -31,7 +31,7 @@ The agent must stop after 4 AI calls. When this limit is hit:
 
 **Recommended: A** - The success criteria and tests suggest returning what the model gave (the test checks `result["ai_calls"] <= 4` and that the reply might be ""), and the instructions say return "" if stopped at the limit without a final answer.
 
-[Answer]: 
+[Answer]: A
 
 ## Q4: Tool call error handling
 If a tool call fails (for example the MCP server returns an error):
@@ -42,7 +42,7 @@ If a tool call fails (for example the MCP server returns an error):
 
 **Recommended: B** - The given `model_tools.py` has `tool_step()` that handles both success and error, and `tool_reply()` accepts exceptions. This suggests errors go back to the model as tool results.
 
-[Answer]: 
+[Answer]: B
 
 ## Q5: Conversation state between turns
 This module builds an agent for one message. Should it:
@@ -53,7 +53,7 @@ This module builds an agent for one message. Should it:
 
 **Recommended: A** - The rules say "Conversation memory... [is] in the full build that your facilitator shows; [it is] not part of this module." Each call to `agent.answer()` gets just `text` and `asker_id`.
 
-[Answer]: 
+[Answer]: A
 
 ## Q6: LangGraph state structure
 The LangGraph state should track:
@@ -64,7 +64,7 @@ The LangGraph state should track:
 
 **Recommended: B** - The state needs the conversation for the model, counters for the routing decision (ai_calls < 4?), and lists to collect steps and tool_results. The reply and token totals can be computed at the end.
 
-[Answer]: 
+[Answer]: B
 
 ---
 
